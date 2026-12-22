@@ -70,6 +70,9 @@ footer{font:10px Arial;letter-spacing:3px;color:#9fb6b1;margin-top:40px}
 
 <body>
 <div class="snow" id="snow"></div>
+  <audio id="christmasSong" preload="auto">
+  <source src="Justin%20Bieber%20-%20Mistletoe%20(Official%20Music%20Video)%20-%20JustinBieberVEVO.mp3" type="audio/mpeg">
+</audio>
 
 <main>
 <div class="lights">✦ ✦ ✦ ✦ ✦ ✦ ✦</div>
@@ -189,17 +192,14 @@ document.getElementById('present').classList.remove('hide');
 
 function unwrap(){
 
-// Load the song from the actual gift-tap interaction.
-const musicWrap=document.getElementById('musicWrap');
+// Play uploaded Mistletoe MP3
+const song = document.getElementById('christmasSong');
 
-if(!musicWrap.dataset.loaded){
-const player=document.createElement('iframe');
-player.title='Mistletoe by Justin Bieber';
-player.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-player.loading='eager';
-player.src='https://open.spotify.com/embed/track/32OWobmyAz8J2qA8iWekyS?utm_source=generator&theme=0&autoplay=1';
-musicWrap.appendChild(player);
-musicWrap.dataset.loaded='true';
+if(song){
+  song.currentTime = 0;
+  song.play().catch(error => {
+    console.log("Audio playback blocked:", error);
+  });
 }
 
 document.getElementById('gift').classList.add('hide');
@@ -211,14 +211,14 @@ letter.style.display='block';
 letter.scrollIntoView({behavior:'smooth'});
 
 for(let i=0;i<30;i++){
-let s=document.createElement('span');
-s.textContent='✦';
-s.style.cssText=
-'position:fixed;top:-20px;left:'+
-Math.random()*100+'vw;color:#f5c76b;animation:fall 4s linear;pointer-events:none';
+  let s=document.createElement('span');
+  s.textContent='✦';
+  s.style.cssText=
+  'position:fixed;top:-20px;left:'+
+  Math.random()*100+'vw;color:#f5c76b;animation:fall 4s linear;pointer-events:none';
 
-document.body.appendChild(s);
-setTimeout(()=>s.remove(),4000);
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),4000);
 }
 }
 
