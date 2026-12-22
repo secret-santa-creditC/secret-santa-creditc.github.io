@@ -1,4 +1,4 @@
-
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,75 +8,123 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;min-height:100vh;
 background:radial-gradient(ellipse at top,#315b62,#102b35 60%,#091b23);
 color:#fff8e9;font-family:Georgia,serif;
 text-align:center;overflow-x:hidden
 }
+
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .flake{position:absolute;top:-20px;color:white;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+
+@keyframes fall{
+to{transform:translateY(110vh) translateX(30px)}
+}
+
 main{max-width:760px;margin:auto;padding:24px 18px 60px;position:relative}
-.lights{letter-spacing:12px;color:#f5c76b;text-shadow:0 0 12px #f5c76b;font-size:20px}
-.eyebrow{font:11px Arial;letter-spacing:4px;text-transform:uppercase;color:#a9d9c8;margin-top:32px}
+
+.lights{
+letter-spacing:12px;color:#f5c76b;
+text-shadow:0 0 12px #f5c76b;font-size:20px
+}
+
+.eyebrow{
+font:11px Arial;letter-spacing:4px;
+text-transform:uppercase;color:#a9d9c8;margin-top:32px
+}
+
 .santa{font-size:62px;margin:22px}
-h1{font-size:clamp(42px,9vw,76px);font-weight:normal;line-height:1;margin:10px 0}
+
+h1{
+font-size:clamp(42px,9vw,76px);
+font-weight:normal;line-height:1;margin:10px 0
+}
+
 p{line-height:1.7}
+
 .card{
 background:linear-gradient(145deg,#fff9e9,#f1e4ca);
 color:#29383a;border-radius:22px;padding:30px 24px;
 margin:32px auto;max-width:620px;
 box-shadow:0 22px 65px #0006;border:1px solid #f4d99a
 }
+
 .card h2{font-weight:normal;font-size:30px}
+
 .mail{font-size:76px;cursor:pointer}
+
 .gift{
 font-size:100px;cursor:pointer;display:block;
 margin:20px auto;animation:giftPulse 1.5s infinite;
-user-select:none
+user-select:none;touch-action:manipulation
 }
+
 @keyframes giftPulse{
 0%,100%{transform:scale(1)}
 50%{transform:scale(1.12)}
 }
+
 .hint{font:11px Arial;letter-spacing:2px;color:#c9d8d2}
+
 button{
 background:#c94e55;color:white;border:0;border-radius:30px;
 padding:15px 24px;font-weight:bold;cursor:pointer;
 box-shadow:0 5px 0 #8f303a
 }
+
 .letter{display:none;text-align:left;animation:appear 1s ease}
-@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+
 .letter h2{text-align:center}
 .letter p{line-height:1.8}
+
 .sign{text-align:right;font-style:italic}
-.ps{border-top:1px solid #dbc69f;padding-top:14px;color:#765b3d;font-size:14px}
+
+.ps{
+border-top:1px solid #dbc69f;padding-top:14px;
+color:#765b3d;font-size:14px
+}
+
 .creator-note{
 background:#fff8e9;border:2px dashed #c94b4b;
 border-radius:14px;padding:18px;margin:22px 0;
 text-align:center;color:#49352b
 }
-.creator-note h3{margin:0 0 12px;color:#b33b3b;font-size:19px}
-.hide{display:none!important}
-.music-wrap{
-margin:20px auto;max-width:360px;border-radius:14px;
-overflow:hidden;box-shadow:0 8px 24px #0002
+
+.creator-note h3{
+margin:0 0 12px;color:#b33b3b;font-size:19px
 }
-.music-wrap iframe{display:block;width:100%;height:152px;border:0}
-footer{font:10px Arial;letter-spacing:3px;color:#9fb6b1;margin-top:40px}
+
+.hide{display:none!important}
+
+footer{
+font:10px Arial;letter-spacing:3px;
+color:#9fb6b1;margin-top:40px
+}
 </style>
 </head>
 
 <body>
+
 <div class="snow" id="snow"></div>
-  <audio id="christmasSong" preload="auto">
-  <source src="Justin%20Bieber%20-%20Mistletoe%20(Official%20Music%20Video)%20-%20JustinBieberVEVO.mp3" type="audio/mpeg">
+
+<!-- Background Christmas Music -->
+<audio id="christmasSong" preload="auto">
+<source src="Justin%20Bieber%20-%20Mistletoe%20(Official%20Music%20Video)%20-%20JustinBieberVEVO.mp3" type="audio/mpeg">
 </audio>
 
 <main>
+
 <div class="lights">✦ ✦ ✦ ✦ ✦ ✦ ✦</div>
+
 <div class="eyebrow">A little Christmas magic is on its way</div>
+
 <div class="santa">🎅🏻</div>
 
 <h1>North Pole<br>Delivery</h1>
@@ -87,29 +135,37 @@ Prepared with extra sparkle for <b>Twinkle</b>. ✨
 </p>
 
 <section class="card" id="welcome">
+
 <div class="eyebrow">Official North Pole Post</div>
+
 <div class="mail" id="mail">📮</div>
+
 <h2>You've got a secret delivery!</h2>
+
 <p>
 Our elves have been keeping something under wraps.<br>
 Your name is on the parcel… curiosity is encouraged.
 </p>
+
 <button id="open">Open your Christmas delivery</button>
+
 </section>
 
 <section id="present" class="hide">
+
 <div class="eyebrow">Parcel no. 25-DEC-TW</div>
 
 <span class="gift" id="gift">🎁</span>
-<div class="hint" id="hint">TAP THE PRESENT TO UNWRAP YOUR SURPRISE</div>
+
+<div class="hint" id="hint">
+TAP THE PRESENT TO UNWRAP YOUR SURPRISE
+</div>
 
 <article class="card letter" id="letter">
 
 <div class="eyebrow">A note from your Secret Santa</div>
 
 <h2>Dear Twinkle, ❤️</h2>
-
-<div class="music-wrap" id="musicWrap"></div>
 
 <p>
 Some surprises don't need a special occasion, and some smiles are worth a little extra effort!
@@ -142,6 +198,7 @@ Hope this little surprise makes you smile. That's the whole point!
 <p>Stay happy, stay creative, and keep shining! ✨</p>
 
 <div class="creator-note">
+
 <h3>A VERY IMPORTANT CONTENT CREATOR REQUEST</h3>
 
 <p>
@@ -155,6 +212,7 @@ And honestly, you're still one of the cutest people around. So keep growing, kee
 <p>
 One small request though: when you become famous, don't forget to make your Secret Santa go viral in one of your reels too. A little screen time for the mystery person, please!
 </p>
+
 </div>
 
 <p class="sign">
@@ -169,10 +227,14 @@ P.S. No need to tag me in your story. I'm enjoying the mystery for now! 😉
 </article>
 </section>
 
-<footer>WRAPPED WITH CHRISTMAS CHEER - FROM THE NORTH POLE</footer>
+<footer>
+WRAPPED WITH CHRISTMAS CHEER - FROM THE NORTH POLE
+</footer>
+
 </main>
 
 <script>
+
 const snow=document.getElementById('snow');
 
 for(let i=0;i<36;i++){
@@ -186,45 +248,67 @@ snow.appendChild(f);
 }
 
 function reveal(){
+
 document.getElementById('welcome').classList.add('hide');
+
 document.getElementById('present').classList.remove('hide');
+
 }
 
 function unwrap(){
 
-// Play uploaded Mistletoe MP3
-const song = document.getElementById('christmasSong');
+// Start Mistletoe when the gift is tapped
+const song=document.getElementById('christmasSong');
 
 if(song){
-  song.currentTime = 0;
-  song.play().catch(error => {
-    console.log("Audio playback blocked:", error);
-  });
+
+song.currentTime=0;
+
+song.play().catch(error=>{
+console.log("Music playback error:",error);
+});
+
 }
 
+// Hide gift
 document.getElementById('gift').classList.add('hide');
+
 document.getElementById('hint').classList.add('hide');
 
+// Reveal letter
 const letter=document.getElementById('letter');
+
 letter.style.display='block';
 
 letter.scrollIntoView({behavior:'smooth'});
 
+// Christmas sparkles
 for(let i=0;i<30;i++){
-  let s=document.createElement('span');
-  s.textContent='✦';
-  s.style.cssText=
-  'position:fixed;top:-20px;left:'+
-  Math.random()*100+'vw;color:#f5c76b;animation:fall 4s linear;pointer-events:none';
 
-  document.body.appendChild(s);
-  setTimeout(()=>s.remove(),4000);
+let s=document.createElement('span');
+
+s.textContent='✦';
+
+s.style.cssText=
+'position:fixed;top:-20px;left:'+
+Math.random()*100+'vw;color:#f5c76b;animation:fall 4s linear;pointer-events:none';
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),4000);
+
 }
+
 }
 
 document.getElementById('open').onclick=reveal;
+
 document.getElementById('mail').onclick=reveal;
+
 document.getElementById('gift').onclick=unwrap;
+
 </script>
+
 </body>
 </html>
+```
