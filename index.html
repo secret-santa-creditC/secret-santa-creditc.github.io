@@ -1,313 +1,443 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Twinkle's North Pole Delivery 🎄</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;min-height:100vh;
-background:radial-gradient(ellipse at top,#315b62,#102b35 60%,#091b23);
-color:#fff8e9;font-family:Georgia,serif;
-text-align:center;overflow-x:hidden
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-20px;color:white;animation:fall linear infinite}
-
-@keyframes fall{
-to{transform:translateY(110vh) translateX(30px)}
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fff;
+  background:
+    radial-gradient(circle at top, #315b78 0%, transparent 45%),
+    linear-gradient(145deg, #071b32, #123b50 55%, #071b32);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
 }
 
-main{max-width:760px;margin:auto;padding:24px 18px 60px;position:relative}
-
-.lights{
-letter-spacing:12px;color:#f5c76b;
-text-shadow:0 0 12px #f5c76b;font-size:20px
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  z-index: 10;
+  animation: snowfall linear infinite;
+  opacity: .8;
 }
 
-.eyebrow{
-font:11px Arial;letter-spacing:4px;
-text-transform:uppercase;color:#a9d9c8;margin-top:32px
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) translateX(35px);
+  }
 }
 
-.santa{font-size:62px;margin:22px}
-
-h1{
-font-size:clamp(42px,9vw,76px);
-font-weight:normal;line-height:1;margin:10px 0
+.container {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
-p{line-height:1.7}
-
-.card{
-background:linear-gradient(145deg,#fff9e9,#f1e4ca);
-color:#29383a;border-radius:22px;padding:30px 24px;
-margin:32px auto;max-width:620px;
-box-shadow:0 22px 65px #0006;border:1px solid #f4d99a
+.card {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.23);
+  border-radius: 25px;
+  padding: 35px 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 15px 50px rgba(0,0,0,.3);
 }
 
-.card h2{font-weight:normal;font-size:30px}
-
-.mail{font-size:76px;cursor:pointer}
-
-.gift{
-font-size:100px;cursor:pointer;display:block;
-margin:20px auto;animation:giftPulse 1.5s infinite;
-user-select:none;touch-action:manipulation
+.santa {
+  font-size: 65px;
+  margin-bottom: 15px;
+  animation: float 3s ease-in-out infinite;
 }
 
-@keyframes giftPulse{
-0%,100%{transform:scale(1)}
-50%{transform:scale(1.12)}
+@keyframes float {
+  50% { transform: translateY(-10px); }
 }
 
-.hint{font:11px Arial;letter-spacing:2px;color:#c9d8d2}
-
-button{
-background:#c94e55;color:white;border:0;border-radius:30px;
-padding:15px 24px;font-weight:bold;cursor:pointer;
-box-shadow:0 5px 0 #8f303a
+h1 {
+  font-size: clamp(27px, 7vw, 37px);
+  color: #ffe8b0;
+  margin-bottom: 12px;
 }
 
-.letter{display:none;text-align:left;animation:appear 1s ease}
-
-@keyframes appear{
-from{opacity:0;transform:translateY(25px)}
-to{opacity:1;transform:translateY(0)}
+.subtitle {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e4f0f5;
+  margin-bottom: 25px;
 }
 
-.letter h2{text-align:center}
-.letter p{line-height:1.8}
-
-.sign{text-align:right;font-style:italic}
-
-.ps{
-border-top:1px solid #dbc69f;padding-top:14px;
-color:#765b3d;font-size:14px
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 27px;
+  background: linear-gradient(135deg, #e8bd76, #fff0c9);
+  color: #273b45;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  transition: transform .25s;
 }
 
-.creator-note{
-background:#fff8e9;border:2px dashed #c94b4b;
-border-radius:14px;padding:18px;margin:22px 0;
-text-align:center;color:#49352b
+button:hover {
+  transform: translateY(-3px);
 }
 
-.creator-note h3{
-margin:0 0 12px;color:#b33b3b;font-size:19px
+.mailbox {
+  font-size: 65px;
+  margin: 20px 0;
+  cursor: pointer;
 }
 
-.hide{display:none!important}
+#presentSection, #letter {
+  display: none;
+}
 
-footer{
-font:10px Arial;letter-spacing:3px;
-color:#9fb6b1;margin-top:40px
+.gift {
+  font-size: 115px;
+  margin: 25px 0;
+  cursor: pointer;
+  display: inline-block;
+  animation: giftPulse 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.25));
+  transition: transform .3s;
+}
+
+.gift:hover {
+  transform: scale(1.1);
+}
+
+@keyframes giftPulse {
+  50% { transform: scale(1.07); }
+}
+
+.hint {
+  color: #ffe8b0;
+  letter-spacing: 2px;
+  font-size: 11px;
+  line-height: 1.7;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: .45; }
+}
+
+#letter {
+  margin-top: 25px;
+  text-align: left;
+  background: linear-gradient(145deg, #fffaf0, #f7e9d4);
+  color: #493b32;
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.3);
+  animation: letterOpen .9s ease;
+}
+
+@keyframes letterOpen {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.letter-title {
+  text-align: center;
+  font-size: 25px;
+  color: #9a303c;
+  margin-bottom: 22px;
+}
+
+#letter p {
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.gift-list {
+  background: rgba(174, 105, 65, .09);
+  border-left: 3px solid #b36b50;
+  border-radius: 8px;
+  padding: 13px 15px;
+  margin: 18px 0;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.section-title {
+  text-align: center;
+  font-weight: bold;
+  color: #a13d47;
+  margin: 22px 0 12px;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.signature {
+  text-align: right;
+  color: #9a303c;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+.ps {
+  border-top: 1px solid #dfc9b2;
+  padding-top: 14px;
+  font-size: 13px !important;
+  color: #78675b;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  animation: sparkle 1.3s ease-out forwards;
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 1;
+    transform: scale(.3) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) translateY(-90px);
+  }
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 11px;
+  color: rgba(255,255,255,.55);
+}
+
+@media(max-width: 400px) {
+  .card { padding: 28px 18px; }
+  #letter { padding: 25px 19px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="snow" id="snow"></div>
-
-<!-- Background Christmas Music -->
-<audio id="christmasSong" preload="auto" volume="0.2">
-<source src="Justin%20Bieber%20-%20Mistletoe%20(Official%20Music%20Video)%20-%20JustinBieberVEVO.mp3" type="audio/mpeg">
+<audio id="christmasSong" preload="auto">
+  <source src="Justin%20Bieber%20-%20Mistletoe%20(Official%20Music%20Video)%20-%20JustinBieberVEVO.mp3" type="audio/mpeg">
 </audio>
 
-<main>
+<div class="container">
 
-<div class="lights">✦ ✦ ✦ ✦ ✦ ✦ ✦</div>
+  <div class="card" id="welcome">
 
-<div class="eyebrow">A little Christmas magic is on its way</div>
+    <div class="santa">🎅🏻</div>
 
-<div class="santa">🎅🏻</div>
+    <h1>Ho Ho Ho, Twinkle!</h1>
 
-<h1>North Pole<br>Delivery</h1>
+    <p class="subtitle">
+      A special little Christmas delivery has arrived
+      all the way from the North Pole. 🎄
+      <br><br>
+      Someone has sent you a little surprise...
+    </p>
 
-<p>
-One special parcel. One very merry surprise.<br>
-Prepared with extra sparkle for <b>Twinkle</b>. ✨
-</p>
+    <div class="mailbox" onclick="reveal()">📬</div>
 
-<section class="card" id="welcome">
+    <button onclick="reveal()">
+      Open Your Christmas Delivery ✨
+    </button>
 
-<div class="eyebrow">Official North Pole Post</div>
+  </div>
 
-<div class="mail" id="mail">📮</div>
+  <div id="presentSection">
 
-<h2>You've got a secret delivery!</h2>
+    <div class="santa">🎄</div>
 
-<p>
-Our elves have been keeping something under wraps.<br>
-Your name is on the parcel… curiosity is encouraged.
-</p>
+    <h1>Your Gift Has Arrived!</h1>
 
-<button id="open">Open your Christmas delivery</button>
+    <p class="subtitle">
+      Wrapped with a little love and a lot of Christmas magic.
+    </p>
 
-</section>
+    <div class="gift" id="gift" onclick="unwrap()">🎁</div>
 
-<section id="present" class="hide">
+    <p class="hint">
+      TAP THE PRESENT TO UNWRAP YOUR SURPRISE
+      <br>✨ ❤️ ✨
+    </p>
 
-<div class="eyebrow">Parcel no. 25-DEC-TW</div>
+  </div>
 
-<span class="gift" id="gift">🎁</span>
+  <div id="letter">
 
-<div class="hint" id="hint">
-TAP THE PRESENT TO UNWRAP YOUR SURPRISE
+    <div class="letter-title">A Little Christmas Note ❤️</div>
+
+    <p>Dear Twinkle, ❤️</p>
+
+    <p>
+      Merry Christmas! 🎄
+      I hope this little surprise brings a smile to your face.
+      You deserve a Christmas filled with happiness,
+      laughter and lots of beautiful memories.
+    </p>
+
+    <p>
+      So, here's a little something for you.
+      Not just gifts, but a few things picked with care:
+    </p>
+
+    <div class="gift-list">
+      ☕ <b>A cute mug</b> – for your favourite coffee moments.<br>
+      👜 <b>A little purse</b> – to carry your little world around.<br>
+      🌸 <b>A perfume</b> – because every memory deserves a lovely fragrance.
+    </div>
+
+    <p>
+      And one more thing...
+      Never stop creating, clicking pictures, making reels
+      and being your wonderfully spontaneous self.
+      Keep growing, keep exploring and keep doing what you love.
+    </p>
+
+    <div class="section-title">
+      A VERY IMPORTANT CONTENT CREATOR REQUEST 📸
+    </div>
+
+    <p>
+      One day, when you become famous and your reels go viral,
+      don't forget to make a reel about this mysterious Secret Santa.
+      😂❤️
+    </p>
+
+    <p>
+      Keep smiling, keep shining and keep being you.
+      I hope this Christmas gives you countless reasons to smile.
+    </p>
+
+    <p class="signature">
+      With Christmas magic,<br>
+      Your Secret Santa 🎅🏻
+    </p>
+
+    <p class="ps">
+      P.S. No need to tag me. Let the mystery stay alive. 🤫
+    </p>
+
+  </div>
+
+  <div class="footer">
+    Made with a little Christmas magic ✨
+  </div>
+
 </div>
-
-<article class="card letter" id="letter">
-
-<div class="eyebrow">A note from your Secret Santa</div>
-
-<h2>Dear Twinkle, ❤️</h2>
-
-<p>
-Some surprises don't need a special occasion, and some smiles are worth a little extra effort!
-</p>
-
-<p>
-So, here's a little something picked just for you. Nothing too fancy, just a few cute things to add a little sweetness to your day.
-</p>
-
-<p>
-A cute mug for your chai or coffee moments, a little purse to carry your everyday essentials like some cash also my heart 💝, and a perfume to add a lovely touch to your day. Three little gifts, picked with the hope of making you smile!
-</p>
-
-<p>
-Since you're someone who creates content and spreads a little happiness through your screen, here's a small reminder:
-</p>
-
-<p><b>
-You deserve to enjoy beautiful little moments too, without worrying about capturing them, editing them, or posting them!
-</b></p>
-
-<p>
-May you keep growing, creating, glowing and collecting moments that make you genuinely happy.
-</p>
-
-<p>
-Hope this little surprise makes you smile. That's the whole point!
-</p>
-
-<p>Stay happy, stay creative, and keep shining! ✨</p>
-
-<div class="creator-note">
-
-<h3>A VERY IMPORTANT CONTENT CREATOR REQUEST</h3>
-
-<p>
-From being my college junior to becoming someone who can turn literally ANY place into a content studio — phone out, camera on, and boom… another snap or reel!
-</p>
-
-<p>
-And honestly, you're still one of the cutest people around. So keep growing, keep creating, and keep spreading those smiles.
-</p>
-
-<p>
-One small request though: when you become famous, don't forget to make your Secret Santa go viral in one of your reels too. A little screen time for the mystery person, please!
-</p>
-
-</div>
-
-<p class="sign">
-With festive wishes,<br>
-<b>Your Secret Santa 🎅🏻</b>
-</p>
-
-<p class="ps">
-P.S. No need to tag me in your story. I'm enjoying the mystery for now! 😉
-</p>
-
-</article>
-</section>
-
-<footer>
-WRAPPED WITH CHRISTMAS CHEER - FROM THE NORTH POLE
-</footer>
-
-</main>
 
 <script>
 
-const snow=document.getElementById('snow');
+// Create snowfall
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
 
-for(let i=0;i<36;i++){
-let f=document.createElement('i');
-f.className='flake';
-f.textContent='❄';
-f.style.left=Math.random()*100+'%';
-f.style.animationDuration=7+Math.random()*12+'s';
-f.style.animationDelay=-Math.random()*15+'s';
-snow.appendChild(f);
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+  snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), 11000);
 }
 
-function reveal(){
+setInterval(createSnow, 250);
 
-document.getElementById('welcome').classList.add('hide');
 
-document.getElementById('present').classList.remove('hide');
-
+// Open Christmas delivery
+function reveal() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("presentSection").style.display = "block";
 }
 
-function unwrap(){
 
-// Start Mistletoe when the gift is tapped
-const song=document.getElementById('christmasSong');
+// Gift opening + background music
+let opened = false;
 
-if(song){
+function unwrap() {
 
-song.currentTime=0;
+  if (opened) return;
+  opened = true;
 
-song.play().catch(error=>{
-console.log("Music playback error:",error);
-});
+  const song = document.getElementById("christmasSong");
 
+  // Start music directly from the gift tap
+  song.currentTime = 0;
+  song.volume = 0.12;
+
+  song.play().catch(error => {
+    console.log("Music playback error:", error);
+  });
+
+  // Hide gift and show letter
+  document.getElementById("gift").style.display = "none";
+
+  document.querySelector(".hint").style.display = "none";
+
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+
+  setTimeout(() => {
+    letter.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 150);
+
+  createSparkles();
 }
 
-// Hide gift
-document.getElementById('gift').classList.add('hide');
 
-document.getElementById('hint').classList.add('hide');
+// Sparkle animation
+function createSparkles() {
 
-// Reveal letter
-const letter=document.getElementById('letter');
+  const symbols = ["✨", "⭐", "💖", "❄️"];
 
-letter.style.display='block';
+  for (let i = 0; i < 35; i++) {
 
-letter.scrollIntoView({behavior:'smooth'});
+    const sparkle = document.createElement("div");
 
-// Christmas sparkles
-for(let i=0;i<30;i++){
+    sparkle.className = "sparkle";
+    sparkle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
-let s=document.createElement('span');
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = (Math.random() * 80 + 10) + "vh";
+    sparkle.style.fontSize = (Math.random() * 18 + 12) + "px";
 
-s.textContent='✦';
+    document.body.appendChild(sparkle);
 
-s.style.cssText=
-'position:fixed;top:-20px;left:'+
-Math.random()*100+'vw;color:#f5c76b;animation:fall 4s linear;pointer-events:none';
-
-document.body.appendChild(s);
-
-setTimeout(()=>s.remove(),4000);
-
+    setTimeout(() => sparkle.remove(), 1400);
+  }
 }
-
-}
-
-document.getElementById('open').onclick=reveal;
-
-document.getElementById('mail').onclick=reveal;
-
-document.getElementById('gift').onclick=unwrap;
 
 </script>
 
 </body>
 </html>
-```
