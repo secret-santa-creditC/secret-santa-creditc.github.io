@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Twinkle's Christmas Surprise 🎄</title>
+<meta name="theme-color" content="#10251f">
+
+<title>A Little Christmas Magic 🎄</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -15,9 +19,11 @@
 
 body {
   min-height: 100vh;
-  font-family: Georgia, serif;
-  background: radial-gradient(ellipse at top, #315b62, #102b35 60%, #07171d);
-  color: white;
+  background:
+    radial-gradient(ellipse at 50% 0%, #315b45 0%, transparent 55%),
+    linear-gradient(145deg, #0a1915, #142c23 55%, #081610);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
 
@@ -25,83 +31,145 @@ body {
   display: none !important;
 }
 
-.snow {
-  position: fixed;
-  top: -20px;
-  color: white;
-  pointer-events: none;
-  z-index: 20;
-  animation: snowfall linear infinite;
-}
+/* BACKGROUND */
 
-@keyframes snowfall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-  }
-}
-
-.glow {
+.background-glow {
   position: fixed;
-  width: 250px;
-  height: 250px;
+  width: 260px;
+  height: 260px;
   border-radius: 50%;
-  background: #d7a54b;
-  filter: blur(110px);
-  opacity: .15;
+  filter: blur(100px);
+  opacity: .18;
   pointer-events: none;
 }
 
-.glow.one {
+.glow-one {
+  background: #e6bb65;
   top: 5%;
   left: -100px;
 }
 
-.glow.two {
+.glow-two {
+  background: #c83d4c;
   bottom: 5%;
   right: -100px;
 }
+
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.light {
+  width: 10px;
+  height: 15px;
+  border-radius: 50%;
+  background: #f4d17c;
+  box-shadow: 0 0 13px #f4d17c;
+  animation: twinkle 1.5s infinite alternate;
+}
+
+.light:nth-child(2n) {
+  background: #db6570;
+  box-shadow: 0 0 13px #db6570;
+  animation-delay: .5s;
+}
+
+.light:nth-child(3n) {
+  background: #a6d49d;
+  box-shadow: 0 0 13px #a6d49d;
+  animation-delay: .9s;
+}
+
+@keyframes twinkle {
+  from { opacity: .35; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+/* SNOW */
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: #fff;
+  pointer-events: none;
+  z-index: 10;
+  animation: snowfall linear infinite;
+  opacity: .8;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) translateX(30px) rotate(360deg);
+  }
+}
+
+/* MAIN */
 
 .container {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 30px 16px;
+  padding: 75px 16px 35px;
   position: relative;
   z-index: 2;
 }
 
 .screen {
   width: 100%;
-  max-width: 600px;
+  max-width: 570px;
   text-align: center;
 }
 
-.eyebrow {
-  color: #e9c98a;
-  letter-spacing: 4px;
-  font-size: 11px;
-  margin-bottom: 20px;
+/* INTRO */
+
+.top-label {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid #d9bb7c66;
+  border-radius: 50px;
+  color: #e8d09c;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 23px;
+  background: #ffffff08;
 }
 
 h1 {
-  color: #f7dfaa;
-  font-size: clamp(32px, 8vw, 48px);
-  line-height: 1.2;
-  margin-bottom: 17px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 9vw, 57px);
+  line-height: 1.15;
+  color: #f4dfb0;
+  font-weight: 500;
+  text-shadow: 0 5px 25px #0005;
 }
 
-.subtitle {
-  color: #d9e4e2;
-  font-size: 15px;
-  line-height: 1.8;
-  max-width: 390px;
-  margin: auto;
+h1 em {
+  color: #e5a6a0;
+  font-weight: 500;
 }
 
-.santa {
-  font-size: 38px;
-  margin-top: 25px;
+.intro-text {
+  max-width: 370px;
+  margin: 19px auto 0;
+  color: #d5e2d9;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* DECORATION */
+
+.santa-row {
+  font-size: 29px;
+  margin-top: 26px;
   animation: float 3s ease-in-out infinite;
 }
 
@@ -109,87 +177,162 @@ h1 {
   50% { transform: translateY(-9px); }
 }
 
+/* GIFT */
+
 .gift-area {
-  margin: 35px auto 20px;
+  width: 220px;
+  height: 215px;
+  margin: 28px auto 8px;
   position: relative;
-  width: 190px;
-  height: 190px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
-.gift-glow {
+.gift-aura {
   position: absolute;
-  width: 145px;
-  height: 145px;
-  background: #e4b85e;
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  background: #e8c47d;
   filter: blur(65px);
-  opacity: .5;
-  animation: pulse 2s infinite;
+  opacity: .4;
+  animation: aura 2.2s infinite alternate;
 }
 
-@keyframes pulse {
-  50% { opacity: .9; transform: scale(1.2); }
+@keyframes aura {
+  to { transform: scale(1.3); opacity: .7; }
 }
 
 .gift {
   position: relative;
-  font-size: 112px;
+  width: 150px;
+  height: 150px;
   cursor: pointer;
-  user-select: none;
-  filter: drop-shadow(0 15px 20px #0008);
-  animation: giftBounce 2s infinite;
+  z-index: 3;
+  transition: transform .3s;
+  filter: drop-shadow(0 15px 22px #0008);
+  animation: giftFloat 2.5s ease-in-out infinite;
+}
+
+.gift:hover {
+  transform: scale(1.08);
+}
+
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.gift-box {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  width: 126px;
+  height: 92px;
+  border-radius: 7px;
+  background: linear-gradient(120deg, #a52d3b, #d84d58);
+  border: 1px solid #f4c77b;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 35px;
+  left: 5px;
+  width: 140px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(120deg, #bd3745, #ee6570);
+  border: 1px solid #f4d28a;
   z-index: 2;
 }
 
-@keyframes giftBounce {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  25% { transform: translateY(-9px) rotate(-4deg); }
-  75% { transform: translateY(-4px) rotate(4deg); }
+.gift-ribbon {
+  position: absolute;
+  top: 35px;
+  left: 65px;
+  width: 20px;
+  height: 120px;
+  background: linear-gradient(90deg, #e9c27a, #ffedb5, #d7a956);
+  z-index: 3;
+}
+
+.gift-bow {
+  position: absolute;
+  top: 9px;
+  left: 45px;
+  width: 62px;
+  height: 35px;
+  z-index: 4;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 25px;
+  border: 8px solid #e8c47d;
+  border-radius: 50% 50% 10% 50%;
+}
+
+.gift-bow::before {
+  left: 0;
+  transform: rotate(25deg);
+}
+
+.gift-bow::after {
+  right: 0;
+  transform: rotate(65deg) scaleX(-1);
 }
 
 .gift.opening {
-  animation: giftOpen .9s ease forwards;
+  animation: giftDisappear 1s ease forwards;
 }
 
-@keyframes giftOpen {
-  0% { transform: scale(1) rotate(0); }
-  25% { transform: scale(1.15) rotate(-12deg); }
-  50% { transform: scale(1.2) rotate(12deg); }
-  100% { transform: scale(0) rotate(35deg); opacity: 0; }
+@keyframes giftDisappear {
+  0% { transform: scale(1) rotate(0); opacity: 1; }
+  25% { transform: scale(1.18) rotate(-9deg); }
+  50% { transform: scale(1.25) rotate(9deg); }
+  100% { transform: scale(.1) rotate(35deg); opacity: 0; }
 }
 
-.tap-text {
-  color: #f7dfaa;
-  letter-spacing: 1px;
-  font-size: 13px;
-  animation: blink 1.7s infinite;
+.tap-message {
+  color: #e9d3a1;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 13px;
+  animation: pulseText 1.8s infinite;
 }
 
-@keyframes blink {
+@keyframes pulseText {
   50% { opacity: .45; }
+}
+
+.small-note {
+  color: #a9c1b2;
+  font-size: 12px;
+  margin-top: 17px;
 }
 
 /* LETTER */
 
 .letter {
-  background: #fff9ec;
-  color: #49372d;
-  border-radius: 17px;
-  padding: 32px 27px;
   text-align: left;
-  box-shadow: 0 20px 70px #0008;
-  line-height: 1.85;
-  animation: letterReveal 1.2s ease both;
+  background: linear-gradient(145deg, #fffaf0, #f6ead5);
+  color: #514136;
+  padding: 34px 28px;
+  border-radius: 17px;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 20px 65px #0008;
+  animation: letterIn 1.2s cubic-bezier(.2,.8,.2,1) both;
 }
 
-@keyframes letterReveal {
+@keyframes letterIn {
   from {
     opacity: 0;
-    transform: translateY(55px) scale(.93);
+    transform: translateY(55px) scale(.92);
   }
   to {
     opacity: 1;
@@ -197,83 +340,169 @@ h1 {
   }
 }
 
+.letter::before {
+  content: "✦";
+  position: absolute;
+  top: 5px;
+  right: 18px;
+  font-size: 85px;
+  color: #d9b879;
+  opacity: .17;
+}
+
+.letter-top {
+  text-align: center;
+  color: #a47d45;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
 .letter h2 {
-  color: #982c3b;
-  font-size: 27px;
-  margin-bottom: 15px;
+  color: #9c3442;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin-bottom: 18px;
 }
 
 .letter p {
-  margin-bottom: 15px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 17px;
+}
+
+.letter .intro {
   font-size: 15px;
+}
+
+.gift-heading {
+  color: #9c3442;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin: 22px 0 15px;
 }
 
 .letter ul {
-  padding-left: 22px;
-  margin: 12px 0 20px;
+  list-style: none;
+  margin-bottom: 20px;
 }
 
 .letter li {
-  padding-left: 3px;
-  margin-bottom: 13px;
-  font-size: 15px;
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.letter li::before {
+  content: "✧";
+  position: absolute;
+  left: 0;
+  color: #b17c42;
+  font-size: 18px;
 }
 
 .letter strong {
-  color: #982c3b;
+  color: #9c3442;
+}
+
+.letter .purse-line {
+  background: #f2e4cf;
+  border-left: 3px solid #b88b52;
+  padding: 12px 14px;
+  border-radius: 0 8px 8px 0;
+}
+
+.letter .purse-line .heart {
+  color: #d43c55;
 }
 
 .signature {
+  border-top: 1px solid #e2d1b8;
+  padding-top: 18px;
   margin-top: 20px;
 }
 
+.signature .sign {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: #9c3442;
+}
+
 .ps {
-  border-top: 1px solid #ead9c4;
-  padding-top: 14px;
-  font-size: 14px !important;
+  background: #f1e4d0;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 13px !important;
+  margin-top: 18px;
 }
 
-.heart {
-  color: #c32949;
+.bottom-decoration {
+  text-align: center;
+  font-size: 20px;
+  margin-top: 22px;
+  letter-spacing: 7px;
 }
 
-.footer {
-  margin-top: 28px;
-  font-size: 12px;
-  color: #bdcece;
-  letter-spacing: 1px;
-}
+/* SPARKLES */
 
 .sparkle {
   position: fixed;
-  z-index: 30;
   pointer-events: none;
-  animation: sparkleFly 2s ease-out forwards;
+  z-index: 30;
+  animation: sparkleFly 2.2s ease-out forwards;
 }
 
 @keyframes sparkleFly {
-  0% {
+  from {
     opacity: 1;
-    transform: translateY(0) scale(.5);
+    transform: translateY(0) scale(.5) rotate(0);
   }
-  100% {
+  to {
     opacity: 0;
-    transform: translateY(-130px) scale(1.7) rotate(180deg);
+    transform: translateY(-150px) scale(1.8) rotate(180deg);
   }
+}
+
+.heart-float {
+  position: fixed;
+  pointer-events: none;
+  z-index: 25;
+  animation: heartRise 4s linear forwards;
+}
+
+@keyframes heartRise {
+  to {
+    transform: translateY(-100vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  color: #a7bdb0;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 27px;
+  text-align: center;
 }
 
 @media(max-width: 480px) {
   .letter {
-    padding: 26px 19px;
+    padding: 27px 20px;
   }
 
   .letter h2 {
-    font-size: 24px;
+    font-size: 27px;
   }
 
   .letter p,
   .letter li {
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .gift-area {
+    margin-top: 20px;
   }
 }
 </style>
@@ -281,12 +510,16 @@ h1 {
 
 <body>
 
-<div class="glow one"></div>
-<div class="glow two"></div>
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
 
-<!-- BACKGROUND MUSIC -->
-<audio id="bgMusic" src="Justin Bieber - Mistletoe (Official Music Video) - JustinBieberVEVO.mp3"
-preload="auto" loop></audio>
+<div class="lights" id="lights"></div>
+
+<!-- YOUR EXACT MUSIC FILE -->
+<audio id="bgMusic"
+src="Justin Bieber - Mistletoe (Official Music Video) - JustinBieberVEVO.mp3"
+preload="auto"
+loop></audio>
 
 <div class="container">
 <main class="screen">
@@ -295,27 +528,37 @@ preload="auto" loop></audio>
 
 <section id="welcome">
 
-  <div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div>
+  <div class="top-label">✦ THE NORTH POLE DELIVERY ✦</div>
 
-  <h1>Santa Has A<br>Special Delivery 🎄</h1>
+  <h1>A Little Magic<br>For <em>Someone Special</em></h1>
 
-  <p class="subtitle">
-    A little surprise, wrapped with Christmas magic
-    and sent with a smile.
+  <p class="intro-text">
+    Santa has been keeping a little secret...
+    and guess what? It's finally time to deliver it.
     <br>
-    Someone has something special for you!
+    <strong>One gift. A little surprise. And a mystery. 🎁</strong>
   </p>
 
-  <div class="santa">🎅 ❄️ 🦌</div>
+  <div class="santa-row">🎅 &nbsp; ❄️ &nbsp; 🦌</div>
 
   <div class="gift-area">
-    <div class="gift-glow"></div>
-    <div class="gift" id="gift" onclick="unwrap()">🎁</div>
+    <div class="gift-aura"></div>
+
+    <div class="gift" id="gift" onclick="unwrap()">
+      <div class="gift-bow"></div>
+      <div class="gift-lid"></div>
+      <div class="gift-box"></div>
+      <div class="gift-ribbon"></div>
+    </div>
   </div>
 
-  <p class="tap-text" id="tapText">
-    ✨ TAP THE GIFT TO OPEN YOUR SURPRISE ✨
-  </p>
+  <div class="tap-message" id="tapText">
+    ✨ TAP TO UNWRAP YOUR SURPRISE ✨
+  </div>
+
+  <div class="small-note">
+    Warning: May cause unexpected smiles. 😉
+  </div>
 
 </section>
 
@@ -323,61 +566,84 @@ preload="auto" loop></audio>
 
 <section class="letter" id="letter" hidden>
 
+  <div class="letter-top">
+    ✦ A LITTLE CHRISTMAS NOTE ✦
+  </div>
+
   <h2>Dear Twinkle,</h2>
 
-  <p>Merry Christmas! 🎄</p>
-
-  <p>
-    Hope this little surprise brings a smile to your face.
-    Wishing you lots of happiness, laughter, and beautiful memories.
+  <p class="intro">
+    Merry Christmas! 🎄❤️
   </p>
 
-  <p>A few little gifts for you:</p>
+  <p>
+    I hope this little surprise makes you smile.
+    You deserve a Christmas filled with happiness,
+    laughter, good vibes and moments worth remembering.
+  </p>
+
+  <p>
+    So, Santa picked a few little things for you...
+    because apparently, one gift wasn't enough! 😂
+  </p>
+
+  <div class="gift-heading">A few little gifts for you ✨</div>
 
   <ul>
+
     <li>
-      <strong>A cute mug</strong> – for your favourite coffee moments.
+      <strong>A cute mug</strong> – for your favourite coffee moments
+      and those little breaks that make your day better. ☕
+    </li>
+
+    <li class="purse-line">
+      <strong>A little purse</strong> – to carry your little world
+      and also my <strong class="heart">heart ❤️</strong>
     </li>
 
     <li>
-      <strong>A little purse</strong> – to carry your little world and also my heart ❤️
+      <strong>A perfume</strong> – because every beautiful memory
+      deserves a lovely fragrance. 🌸
     </li>
 
-    <li>
-      <strong>A perfume</strong> – because every memory deserves a lovely fragrance.
-    </li>
   </ul>
 
   <p>
-    And one little thing… never stop creating, clicking pictures,
-    making reels, and being your spontaneous self.
-    That's what makes you, YOU!
+    And hey, never stop being the girl who clicks pictures,
+    makes random reels and turns ordinary moments into memories.
+    Keep that fun, spontaneous side of yours alive.
+    The world needs more people who know how to enjoy the little things!
   </p>
 
   <p>
-    <strong>A small request from your Secret Santa:</strong>
-    When you become famous and your reels go viral,
-    don't forget to make a reel about your mysterious Secret Santa. 😂
+    <strong>One tiny request from your Secret Santa:</strong>
+    When you become famous and your reels start going viral,
+    please remember to make one reel about your mysterious Secret Santa.
+    At least give the poor mystery some screen time! 😂
   </p>
 
   <p>
-    Keep smiling, keep shining, and keep being yourself.
+    Keep smiling, keep shining, and never lose that little sparkle
+    that makes you different.
   </p>
 
-  <p class="signature">
-    <strong>With Christmas magic,</strong><br>
-    Your Secret Santa 🎅
-  </p>
+  <div class="signature">
+    <p>With a little Christmas magic,</p>
+    <p class="sign">Your Secret Santa 🎅</p>
+  </div>
 
   <p class="ps">
     <strong>P.S.</strong> No need to tag me.
-    Let the mystery stay alive. 😉
+    Let the mystery stay alive...
+    some surprises are better without a name. 😉
   </p>
+
+  <div class="bottom-decoration">🎄 ✨ ❤️ ✨ 🎄</div>
 
 </section>
 
 <div class="footer">
-  MADE WITH CHRISTMAS MAGIC ✨
+  WRAPPED WITH A LITTLE MAGIC · SENT WITH A SMILE
 </div>
 
 </main>
@@ -385,17 +651,26 @@ preload="auto" loop></audio>
 
 <script>
 
+// CHRISTMAS LIGHTS
+const lights = document.getElementById("lights");
+
+for (let i = 0; i < 28; i++) {
+  const light = document.createElement("div");
+  light.className = "light";
+  lights.appendChild(light);
+}
+
 // SNOWFALL
-for (let i = 0; i < 55; i++) {
+for (let i = 0; i < 65; i++) {
   const snow = document.createElement("div");
 
   snow.className = "snow";
-  snow.textContent = Math.random() > .5 ? "❄" : "·";
+  snow.textContent = Math.random() > 0.5 ? "❄" : "✧";
 
   snow.style.left = Math.random() * 100 + "vw";
   snow.style.animationDuration = (5 + Math.random() * 9) + "s";
   snow.style.animationDelay = (Math.random() * 8) + "s";
-  snow.style.fontSize = (10 + Math.random() * 17) + "px";
+  snow.style.fontSize = (9 + Math.random() * 15) + "px";
 
   document.body.appendChild(snow);
 }
@@ -410,27 +685,27 @@ let opened = false;
 function unwrap() {
 
   if (opened) return;
-
   opened = true;
 
   const gift = document.getElementById("gift");
   const welcome = document.getElementById("welcome");
   const letter = document.getElementById("letter");
 
-  // MUSIC STARTS ON GIFT TAP
+  // Start background music immediately on gift tap
   music.play().catch(error => {
-    console.log("Music playback blocked by browser:", error);
+    console.log("Browser could not start audio:", error);
   });
 
-  // GIFT ANIMATION
+  // Gift animation
   gift.classList.add("opening");
 
   document.getElementById("tapText").textContent =
-    "✨ Your surprise is opening...";
+    "✨ A little magic is on its way...";
 
+  // Sparkle burst
   createSparkles();
 
-  // LETTER REVEAL
+  // Reveal letter
   setTimeout(() => {
 
     welcome.hidden = true;
@@ -441,32 +716,55 @@ function unwrap() {
       behavior: "smooth"
     });
 
-  }, 850);
+    createSparkles();
+    startFloatingHearts();
+
+  }, 1000);
 }
 
 // SPARKLES
 function createSparkles() {
 
-  const symbols = ["✨", "⭐", "❄️", "💫", "🎄"];
+  const symbols = ["✨", "⭐", "❄️", "💫", "🎄", "❤️"];
 
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 45; i++) {
 
     const sparkle = document.createElement("div");
 
     sparkle.className = "sparkle";
-
     sparkle.textContent =
       symbols[Math.floor(Math.random() * symbols.length)];
 
     sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = (35 + Math.random() * 50) + "vh";
-    sparkle.style.fontSize = (14 + Math.random() * 20) + "px";
+    sparkle.style.top = (30 + Math.random() * 60) + "vh";
+    sparkle.style.fontSize = (14 + Math.random() * 22) + "px";
     sparkle.style.animationDelay = Math.random() * .7 + "s";
 
     document.body.appendChild(sparkle);
 
     setTimeout(() => sparkle.remove(), 3000);
   }
+}
+
+// FLOATING HEARTS
+function startFloatingHearts() {
+
+  setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart-float";
+    heart.textContent = Math.random() > .5 ? "❤️" : "✨";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-30px";
+    heart.style.fontSize = (12 + Math.random() * 14) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4200);
+
+  }, 900);
 }
 
 </script>
